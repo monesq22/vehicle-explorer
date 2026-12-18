@@ -3,6 +3,8 @@
 Pick a car make and a model year, then see the vehicle types the make produces and the matching models.
 Data comes from the [NHTSA vPIC API](https://vpic.nhtsa.dot.gov/api/).
 
+**Live demo:** http://13.48.249.72 (AWS EC2, eu-north-1)
+
 - **Backend:** .NET 8 Web API, layered DDD style (`aspnet-core/`)
 - **Frontend:** Angular 19, standalone components and signals (`angular/`)
 - **Hosting:** Docker Compose (nginx + API) on an AWS EC2 Free Tier instance
