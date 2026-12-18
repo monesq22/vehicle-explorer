@@ -1,0 +1,30 @@
+@if (models().length > 0) {
+  <div class="toolbar">
+    <input
+      class="field field--small"
+      type="search"
+      placeholder="Filter models…"
+      aria-label="Filter models by name"
+      [value]="filter()"
+      (input)="filter.set($any($event.target).value)"
+    />
+    <span class="toolbar__count">
+      {{ visible().length }} of {{ models().length }} {{ models().length === 1 ? 'model' : 'models' }}
+    </span>
+  </div>
+
+  <ul class="grid">
+    @for (model of visible(); track model.id) {
+      <li class="card">
+        <span class="card__name">{{ model.name }}</span>
+        @if (model.vehicleType) {
+          <span class="card__type">{{ model.vehicleType }}</span>
+        }
+      </li>
+    } @empty {
+      <li class="empty">No models match “{{ filter().trim() }}”.</li>
+    }
+  </ul>
+} @else {
+  <p class="empty">No models found for this selection.</p>
+}

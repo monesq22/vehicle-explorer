@@ -1,0 +1,54 @@
+@if (selected(); as make) {
+  <div class="selected">
+    <span class="selected__name">{{ make.name }}</span>
+    <button type="button" class="selected__clear" (click)="clear()" aria-label="Change make">Change</button>
+  </div>
+} @else {
+  <div class="combo">
+    <input
+      id="make-input"
+      class="field"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      placeholder="Start typing, e.g. Honda"
+      aria-controls="make-listbox"
+      [attr.aria-expanded]="open()"
+      [attr.aria-activedescendant]="activeIndex() >= 0 ? 'make-opt-' + activeIndex() : null"
+      [value]="term()"
+      (input)="onInput($any($event.target).value)"
+      (keydown)="onKeydown($event)"
+      (focus)="open.set(true)"
+      (blur)="open.set(false)"
+    />
+
+    @if (open() && term().trim().length >= minChars) {
+      <ul id="make-listbox" class="menu" role="listbox">
+        @switch (results().status) {
+          @case ('loading') {
+            <li class="menu__hint">Searching…</li>
+          }
+          @case ('error') {
+            <li class="menu__hint menu__hint--error">Could not load makes.</li>
+          }
+          @default {
+            @for (make of options(); track make.id; let i = $index) {
+              <li
+                [id]="'make-opt-' + i"
+                class="menu__item"
+                role="option"
+                [class.menu__item--active]="i === activeIndex()"
+                [attr.aria-selected]="i === activeIndex()"
+                (mousedown)="$event.preventDefault(); choose(make)"
+              >
+                {{ make.name }}
+              </li>
+            } @empty {
+              <li class="menu__hint">No makes match “{{ term().trim() }}”.</li>
+            }
+          }
+        }
+      </ul>
+    }
+  </div>
+}
