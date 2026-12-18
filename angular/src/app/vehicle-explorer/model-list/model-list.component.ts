@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { VehicleModel } from '../../core/vehicle.models';
+import { VehicleModelDto } from '@shared/service-proxies/vehicle-explorer.dto';
 
 /** Displays models as cards with a quick client-side name filter. */
 @Component({
@@ -9,7 +9,7 @@ import { VehicleModel } from '../../core/vehicle.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModelListComponent {
-  readonly models = input.required<VehicleModel[]>();
+  readonly models = input.required<VehicleModelDto[]>();
 
   readonly filter = signal('');
 

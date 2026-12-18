@@ -28,3 +28,7 @@ function describeError(err: unknown): string {
   }
   return 'Something went wrong.';
 }
+
+export function dataOf<T>(state: AsyncState<T>): T | null {
+  return state.status === 'success' ? state.data : null;
+}

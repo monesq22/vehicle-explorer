@@ -27,7 +27,7 @@
     <section class="panel" aria-labelledby="types-heading">
       <h2 id="types-heading" class="panel__title">Vehicle types</h2>
 
-      @switch (types().status) {
+      @switch (vehicleTypes().status) {
         @case ('loading') {
           <div class="chips">
             @for (i of [1, 2, 3]; track i) {
@@ -42,18 +42,18 @@
           </div>
         }
         @case ('success') {
-          @if (typeList().length) {
+          @if (vehicleTypeList().length) {
             <div class="chips" role="group" aria-label="Filter models by vehicle type">
-              <button type="button" class="chip" [class.chip--active]="!vehicleType()" (click)="selectType(null)">
+              <button type="button" class="chip" [class.chip--active]="!vehicleType()" (click)="selectVehicleType(null)">
                 All types
               </button>
-              @for (t of typeList(); track t.id) {
+              @for (t of vehicleTypeList(); track t.id) {
                 <button
                   type="button"
                   class="chip"
                   [class.chip--active]="vehicleType() === t.name"
                   [attr.aria-pressed]="vehicleType() === t.name"
-                  (click)="selectType(t.name)"
+                  (click)="selectVehicleType(t.name)"
                 >
                   {{ t.name }}
                 </button>
@@ -81,18 +81,18 @@
     @if (!ready()) {
       <p class="placeholder">Choose a make and a model year to see models.</p>
     } @else {
-      @switch (models().status) {
+      @switch (vehicleModels().status) {
         @case ('loading') {
           <div class="spinner" role="status" aria-label="Loading models"></div>
         }
         @case ('error') {
           <div class="alert" role="alert">
-            {{ modelsError() }}
+            {{ vehicleModelsError() }}
             <button type="button" class="link" (click)="reload()">Try again</button>
           </div>
         }
         @case ('success') {
-          <app-model-list [models]="modelList()" />
+          <app-model-list [models]="vehicleModelList()" />
         }
       }
     }
