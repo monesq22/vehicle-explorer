@@ -6,7 +6,6 @@ namespace VehicleExplorer.Web.Host.Controllers
     /// Controllers stay thin: they only bind the request and call an app service.
     /// </summary>
     [ApiController]
-    [Produces("application/json")]
     public abstract class VehicleExplorerControllerBase : ControllerBase
     {
     }
