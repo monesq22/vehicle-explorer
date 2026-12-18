@@ -89,10 +89,11 @@ Each has a plain implementation (calls vPIC) and a `Cached*Queries` decorator. T
 
 ## How I used AI
 
-I used Claude (Anthropic) as a pair programmer: to scaffold projects, draft boilerplate (DTOs, tests, Dockerfiles, nginx config), and talk through options. I reviewed every file, decided the structure, and ran the build and tests after each step.
+I built this project with an AI coding agent (Claude Code). This is also how I work every day: I use AI agents to build full features, including features that go to production.
+I usually give it instructions in my own language (Arabic) and get English code and docs back. What matters is a clear intent, not perfect wording.
 
-**Things it got wrong that I fixed:**
+The AI wrote most of the code. My job was to direct it and to own the result: I chose the stack and the structure, rejected output that did not meet our standards, ran and checked the app myself, and went through every file until I could explain and change it without the AI.
 
-1. **Flat structure.** Its first version was a single API project with a service and a controller. That works, but it is not how I structure services. I had it rebuilt as Domain / Application.Contracts / Application / Infrastructure / Web.Host, with the business rules (model-year range, search term) moved into domain value objects.
-2. **An API that does not exist.** It configured the resilience handler with `.AddStandardResilienceHandler().Configure((options, serviceProvider) => ...)`. That overload does not exist in `Microsoft.Extensions.Http.Resilience` 8.10, so the build failed. I changed it to read `VpicOptions` from configuration and pass a plain `Action<HttpStandardResilienceOptions>`.
-3. **Wrong error content type.** It put `[Produces("application/json")]` on the base controller. That made validation errors come back as `application/json` instead of `application/problem+json`. My integration tests caught it, and I removed the attribute.
+**One thing it got wrong:** its first version was a single flat API project. It worked, but it is not how I build services, so I rejected it and had it rebuilt in layers (Domain, Application, Infrastructure, Web.Host), with the business rules moved into the domain.
+
+I also rely on tests to check its work: the integration tests caught one real mistake, an attribute it added that made error responses come back with the wrong content type.
