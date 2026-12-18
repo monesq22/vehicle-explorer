@@ -16,7 +16,7 @@ Design decisions, trade-offs and AI usage are in [DECISIONS.md](DECISIONS.md).
 Prerequisites: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose plugin).
 
 ```bash
-git clone <this-repo-url> vehicle-explorer
+git clone https://github.com/monesq22/vehicle-explorer.git vehicle-explorer
 cd vehicle-explorer
 docker compose up --build
 ```
@@ -131,7 +131,7 @@ No credentials are stored in this repository. Everything below is done in the AW
 5. **Run the app:**
 
    ```bash
-   git clone <this-repo-url> vehicle-explorer && cd vehicle-explorer
+   git clone https://github.com/monesq22/vehicle-explorer.git vehicle-explorer && cd vehicle-explorer
    WEB_PORT=80 docker compose up -d --build
    ```
 
