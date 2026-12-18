@@ -2,9 +2,6 @@ using VehicleExplorer.Domain.SeedWork;
 
 namespace VehicleExplorer.Domain.Aggregates.Makes.ValueObjects
 {
-    /// <summary>
-    /// The text a user types to find a make. Always trimmed and within the allowed length.
-    /// </summary>
     public sealed class MakeSearchTerm : ValueObject
     {
         public string Value { get; }

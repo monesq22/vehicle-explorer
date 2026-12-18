@@ -5,11 +5,6 @@ using VehicleExplorer.Domain.SeedWork;
 
 namespace VehicleExplorer.Web.Host.ExceptionHandling
 {
-    /// <summary>
-    /// Maps known exceptions to ProblemDetails:
-    /// broken business rule -> 400 with an error code, vPIC down -> 502.
-    /// Anything else falls through to the default 500 handler.
-    /// </summary>
     public class GlobalExceptionHandler : IExceptionHandler
     {
         private readonly IProblemDetailsService _problemDetailsService;

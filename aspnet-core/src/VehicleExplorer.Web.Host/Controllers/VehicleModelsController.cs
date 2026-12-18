@@ -14,10 +14,6 @@ namespace VehicleExplorer.Web.Host.Controllers
             _vehicleModelAppService = vehicleModelAppService;
         }
 
-        /// <summary>
-        /// Models for a make and model year, optionally filtered by vehicle type.
-        /// Example: GET /api/makes/474/models?year=2015&amp;vehicleType=Passenger%20Car
-        /// </summary>
         [HttpGet]
         [ProducesResponseType(typeof(VehicleModelsResultDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]

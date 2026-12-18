@@ -3,10 +3,6 @@ using VehicleExplorer.Domain.SeedWork;
 
 namespace VehicleExplorer.Domain.Aggregates.VehicleModels.ParameterObjects
 {
-    /// <summary>
-    /// Everything needed to look up models: make + model year, and optionally a vehicle type.
-    /// Built once and validated, so the queries layer never receives an invalid combination.
-    /// </summary>
     public sealed class VehicleModelSearchCriteria : ValueObject
     {
         public int MakeId { get; }

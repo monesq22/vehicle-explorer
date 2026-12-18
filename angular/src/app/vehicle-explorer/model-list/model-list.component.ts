@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { VehicleModelDto } from '@shared/service-proxies/vehicle-explorer.dto';
 
-/** Displays models as cards with a quick client-side name filter. */
 @Component({
   selector: 'app-model-list',
   templateUrl: './model-list.component.html',

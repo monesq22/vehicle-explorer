@@ -12,7 +12,7 @@ namespace VehicleExplorer.Tests.Domain
         [Theory]
         [InlineData(1981)]
         [InlineData(2015)]
-        [InlineData(2027)] // next year is allowed
+        [InlineData(2027)]
         public void Create_accepts_years_in_range(int year)
         {
             var modelYear = ModelYear.Create(year, _clock);

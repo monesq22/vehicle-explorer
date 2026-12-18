@@ -4,9 +4,6 @@ using VehicleExplorer.Infrastructure.ExternalServices.Vpic.Models;
 
 namespace VehicleExplorer.Tests.Fakes
 {
-    /// <summary>
-    /// In-memory vPIC so tests never touch the network. Includes some dirty rows on purpose.
-    /// </summary>
     public class FakeVpicApiClient : IVpicApiClient
     {
         public int GetAllMakesCallCount { get; private set; }
@@ -16,7 +13,7 @@ namespace VehicleExplorer.Tests.Fakes
         public async Task<IReadOnlyList<VpicMakeItem>> GetAllMakesAsync(CancellationToken cancellationToken)
         {
             GetAllMakesCallCount++;
-            await Task.Delay(10, cancellationToken); // lets concurrent callers overlap
+            await Task.Delay(10, cancellationToken);
             ThrowIfDown();
 
             return new List<VpicMakeItem>

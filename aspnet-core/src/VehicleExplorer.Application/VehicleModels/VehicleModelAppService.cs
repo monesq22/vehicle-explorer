@@ -19,7 +19,6 @@ namespace VehicleExplorer.Application.VehicleModels
 
         public async Task<VehicleModelsResultDto> GetVehicleModelsAsync(int makeId, GetVehicleModelsInput input, CancellationToken cancellationToken = default)
         {
-            // [Required] on Year is checked by the host; the domain checks the range.
             var year = ModelYear.Create(input.Year.GetValueOrDefault(), _appClock);
             var criteria = VehicleModelSearchCriteria.Create(makeId, year, input.VehicleType);
 

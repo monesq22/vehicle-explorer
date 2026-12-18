@@ -12,9 +12,6 @@ using VehicleExplorer.Web.Host;
 
 namespace VehicleExplorer.Tests.Web
 {
-    /// <summary>
-    /// Full HTTP pipeline (routing, validation, exception handling) with vPIC replaced by a fake.
-    /// </summary>
     public class VehicleExplorerApiTests : IClassFixture<WebApplicationFactory<Program>>
     {
         private readonly FakeVpicApiClient _vpic = new();
@@ -49,12 +46,12 @@ namespace VehicleExplorer.Tests.Web
         }
 
         [Theory]
-        [InlineData("/api/makes")]                         // search is required
-        [InlineData("/api/makes?search=a")]                // too short
+        [InlineData("/api/makes")]
+        [InlineData("/api/makes?search=a")]
         [InlineData("/api/makes?search=hon&maxResultCount=0")]
-        [InlineData("/api/makes/474/models")]              // year is required
-        [InlineData("/api/makes/474/models?year=1900")]    // domain rule
-        [InlineData("/api/makes/0/vehicle-types")]         // domain rule
+        [InlineData("/api/makes/474/models")]
+        [InlineData("/api/makes/474/models?year=1900")]
+        [InlineData("/api/makes/0/vehicle-types")]
         public async Task Invalid_requests_return_400(string url)
         {
             var response = await _client.GetAsync(url);

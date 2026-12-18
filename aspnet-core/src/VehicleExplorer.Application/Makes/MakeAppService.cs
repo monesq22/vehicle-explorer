@@ -18,7 +18,6 @@ namespace VehicleExplorer.Application.Makes
         {
             var term = MakeSearchTerm.Create(input.Search);
 
-            // vPIC has no search endpoint, so we filter the (cached) full list in memory.
             var makes = await _makeQueries.GetAllMakesAsync(cancellationToken);
 
             var result = makes

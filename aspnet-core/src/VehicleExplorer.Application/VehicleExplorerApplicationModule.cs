@@ -8,9 +8,6 @@ using VehicleExplorer.Application.VehicleTypes;
 
 namespace VehicleExplorer.Application
 {
-    /// <summary>
-    /// Registers the application services. Each layer has its own module so the host only wires modules together.
-    /// </summary>
     public static class VehicleExplorerApplicationModule
     {
         public static IServiceCollection AddVehicleExplorerApplication(this IServiceCollection services)

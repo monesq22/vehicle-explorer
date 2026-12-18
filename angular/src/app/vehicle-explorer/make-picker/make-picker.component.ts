@@ -6,7 +6,6 @@ import { AsyncState, IDLE, toAsyncState } from '@shared/helpers/async-state';
 import { VehicleExplorerServiceProxy } from '@shared/service-proxies/vehicle-explorer-service-proxy';
 import { ListResultDto, MakeDto } from '@shared/service-proxies/vehicle-explorer.dto';
 
-/** Type-ahead for ~12k makes. Searching happens on the server so we never ship the full list. */
 @Component({
   selector: 'app-make-picker',
   templateUrl: './make-picker.component.html',

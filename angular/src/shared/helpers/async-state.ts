@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, map, of, startWith } from 'rxjs';
 
-/** One value that tells the template whether to show a spinner, data or an error. */
 export type AsyncState<T> =
   | { status: 'idle' }
   | { status: 'loading' }
@@ -23,7 +22,6 @@ function describeError(err: unknown): string {
     if (err.status === 0) {
       return 'Cannot reach the server. Check your connection and try again.';
     }
-    // ProblemDetails from the API carries a human readable title/detail.
     return err.error?.detail ?? err.error?.title ?? `Request failed (${err.status}).`;
   }
   return 'Something went wrong.';

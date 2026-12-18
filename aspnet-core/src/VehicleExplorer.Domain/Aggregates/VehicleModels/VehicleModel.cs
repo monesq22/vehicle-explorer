@@ -2,9 +2,6 @@ using VehicleExplorer.Domain.SeedWork;
 
 namespace VehicleExplorer.Domain.Aggregates.VehicleModels
 {
-    /// <summary>
-    /// A model of a make (e.g. Civic). The vehicle type is only known when the search was filtered by type.
-    /// </summary>
     public sealed class VehicleModel : Entity<int>
     {
         public int MakeId { get; private set; }

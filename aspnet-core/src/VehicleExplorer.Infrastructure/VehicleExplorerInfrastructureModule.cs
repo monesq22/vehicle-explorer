@@ -27,13 +27,11 @@ namespace VehicleExplorer.Infrastructure
                 .AddHttpClient<IVpicApiClient, VpicApiClient>(httpClient => httpClient.BaseAddress = new Uri(vpicOptions.BaseUrl))
                 .AddStandardResilienceHandler(resilience =>
                 {
-                    // Retries + circuit breaker come from the standard handler; only the timeouts are tuned for vPIC.
                     resilience.AttemptTimeout.Timeout = vpicOptions.AttemptTimeout;
                     resilience.CircuitBreaker.SamplingDuration = vpicOptions.AttemptTimeout * 3;
                     resilience.TotalRequestTimeout.Timeout = vpicOptions.AttemptTimeout * 3;
                 });
 
-            // Queries talk to vPIC; the Cached* decorators are what the application layer receives.
             services.AddScoped<MakeQueries>();
             services.AddScoped<VehicleTypeQueries>();
             services.AddScoped<VehicleModelQueries>();

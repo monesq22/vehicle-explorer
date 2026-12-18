@@ -1,8 +1,5 @@
 namespace VehicleExplorer.Domain.SeedWork
 {
-    /// <summary>
-    /// Small guard clauses used by entities and value objects to protect their invariants.
-    /// </summary>
     public static class Guard
     {
         public static int Positive(int value, string name)

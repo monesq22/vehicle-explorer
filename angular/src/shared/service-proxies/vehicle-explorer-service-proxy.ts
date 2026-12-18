@@ -4,7 +4,6 @@ import { AppConsts } from '@shared/AppConsts';
 import { Observable } from 'rxjs';
 import { ListResultDto, MakeDto, VehicleModelsResultDto, VehicleTypeDto } from './vehicle-explorer.dto';
 
-/** Calls our .NET API only; the browser never talks to vPIC directly. */
 @Injectable({ providedIn: 'root' })
 export class VehicleExplorerServiceProxy {
   private readonly http = inject(HttpClient);

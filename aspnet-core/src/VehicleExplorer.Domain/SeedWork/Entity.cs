@@ -1,8 +1,5 @@
 namespace VehicleExplorer.Domain.SeedWork
 {
-    /// <summary>
-    /// Base class for entities: two entities are equal when they have the same type and id.
-    /// </summary>
     public abstract class Entity<TKey> : IEquatable<Entity<TKey>>
         where TKey : notnull
     {

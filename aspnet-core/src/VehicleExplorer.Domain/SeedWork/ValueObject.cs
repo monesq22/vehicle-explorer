@@ -1,8 +1,5 @@
 namespace VehicleExplorer.Domain.SeedWork
 {
-    /// <summary>
-    /// Base class for value objects: equality is based on the values, not on an identity.
-    /// </summary>
     public abstract class ValueObject : IEquatable<ValueObject>
     {
         protected abstract IEnumerable<object?> GetEqualityComponents();

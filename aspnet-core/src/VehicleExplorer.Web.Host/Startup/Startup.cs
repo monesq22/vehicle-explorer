@@ -27,14 +27,11 @@ namespace VehicleExplorer.Web.Host.Startup
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
 
-            // Only used when the Angular dev server calls the API directly.
-            // In Docker, nginx serves the UI and proxies /api, so the browser sees one origin.
             services.AddCors(options => options.AddPolicy(DefaultCorsPolicyName, policy => policy
                 .WithOrigins(_configuration.GetSection("App:CorsOrigins").Get<string[]>() ?? Array.Empty<string>())
                 .AllowAnyHeader()
                 .WithMethods("GET")));
 
-            // Layers register themselves, the host just wires the modules together.
             services.AddVehicleExplorerApplication();
             services.AddVehicleExplorerInfrastructure(_configuration);
         }

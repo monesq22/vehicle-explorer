@@ -15,9 +15,6 @@ namespace VehicleExplorer.Web.Host.Controllers
             _makeAppService = makeAppService;
         }
 
-        /// <summary>
-        /// Search makes by name. Example: GET /api/makes?search=hon
-        /// </summary>
         [HttpGet]
         [ProducesResponseType(typeof(ListResultDto<MakeDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]

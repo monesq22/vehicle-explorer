@@ -2,8 +2,6 @@ using System.Text.Json.Serialization;
 
 namespace VehicleExplorer.Infrastructure.ExternalServices.Vpic.Models
 {
-    // Raw vPIC response shapes. They never leave Infrastructure: the queries translate them into domain entities.
-
     public class VpicResponse<T>
     {
         [JsonPropertyName("Count")]
@@ -45,7 +43,6 @@ namespace VehicleExplorer.Infrastructure.ExternalServices.Vpic.Models
         [JsonPropertyName("Model_Name")]
         public string? ModelName { get; set; }
 
-        /// <summary>Only returned when the request was filtered by vehicle type.</summary>
         [JsonPropertyName("VehicleTypeName")]
         public string? VehicleTypeName { get; set; }
     }

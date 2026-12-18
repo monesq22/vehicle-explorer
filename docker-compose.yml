@@ -6,7 +6,6 @@ services:
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-    # Not published: only nginx (web) talks to it, on the internal network.
     expose:
       - "8080"
 

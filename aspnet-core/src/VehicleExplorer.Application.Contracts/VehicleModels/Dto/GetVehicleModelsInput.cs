@@ -8,7 +8,6 @@ namespace VehicleExplorer.Application.Contracts.VehicleModels.Dto
         [Required]
         public int? Year { get; set; }
 
-        /// <summary>Optional, e.g. "Passenger Car". Leave empty for all types.</summary>
         [StringLength(VehicleExplorerConsts.VehicleTypeNameMaxLength)]
         public string? VehicleType { get; set; }
     }

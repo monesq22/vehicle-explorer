@@ -15,9 +15,6 @@ namespace VehicleExplorer.Web.Host.Controllers
             _vehicleTypeAppService = vehicleTypeAppService;
         }
 
-        /// <summary>
-        /// Vehicle types a make produces. Example: GET /api/makes/448/vehicle-types
-        /// </summary>
         [HttpGet]
         [ProducesResponseType(typeof(ListResultDto<VehicleTypeDto>), StatusCodes.Status200OK)]
         public Task<ListResultDto<VehicleTypeDto>> GetVehicleTypes(int makeId, CancellationToken cancellationToken)

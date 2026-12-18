@@ -1,5 +1,3 @@
-// Mirrors the DTOs in aspnet-core/src/VehicleExplorer.Application.Contracts.
-
 export interface ListResultDto<T> {
   items: T[];
 }

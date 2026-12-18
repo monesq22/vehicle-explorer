@@ -20,13 +20,11 @@ export class VehicleExplorerComponent {
 
   readonly years = buildYears(AppConsts.minModelYear, new Date().getFullYear() + AppConsts.maxModelYearsAhead);
 
-  // What the user picked
   readonly make = signal<MakeDto | null>(null);
   readonly year = signal<number | null>(null);
   readonly vehicleType = signal<string | null>(null);
   private readonly retry = signal(0);
 
-  /** Vehicle types depend only on the make. */
   readonly vehicleTypes = toSignal(
     toObservable(computed(() => ({ make: this.make(), retry: this.retry() }))).pipe(
       switchMap(({ make }) => (make ? toAsyncState(this.vehicleExplorerService.getVehicleTypes(make.id)) : of(IDLE))),
@@ -34,7 +32,6 @@ export class VehicleExplorerComponent {
     { initialValue: IDLE as AsyncState<ListResultDto<VehicleTypeDto>> },
   );
 
-  /** Models need make + year; the vehicle type is an optional filter. */
   private readonly modelsQuery = computed(() => {
     const make = this.make();
     const year = this.year();
@@ -52,7 +49,6 @@ export class VehicleExplorerComponent {
     { initialValue: IDLE as AsyncState<VehicleModelsResultDto> },
   );
 
-  // Narrowed views of the async states so the template stays simple
   readonly vehicleTypeList = computed(() => dataOf(this.vehicleTypes())?.items ?? []);
   readonly vehicleModelList = computed(() => dataOf(this.vehicleModels())?.items ?? []);
   readonly vehicleModelsError = computed(() => {
@@ -64,7 +60,7 @@ export class VehicleExplorerComponent {
 
   onMakeChange(make: MakeDto | null): void {
     this.make.set(make);
-    this.vehicleType.set(null); // a type from the previous make may not exist for the new one
+    this.vehicleType.set(null);
   }
 
   onYearChange(value: string): void {

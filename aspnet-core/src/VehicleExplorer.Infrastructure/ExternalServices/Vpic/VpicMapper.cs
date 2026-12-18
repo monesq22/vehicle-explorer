@@ -5,10 +5,6 @@ using VehicleExplorer.Infrastructure.ExternalServices.Vpic.Models;
 
 namespace VehicleExplorer.Infrastructure.ExternalServices.Vpic
 {
-    /// <summary>
-    /// Anti-corruption layer: turns vPIC rows into domain entities and drops rows the domain would reject
-    /// (missing ids or blank names), instead of failing the whole response because of one bad row.
-    /// </summary>
     internal static class VpicMapper
     {
         public static IReadOnlyList<Make> ToMakes(IEnumerable<VpicMakeItem> items) =>

@@ -2,9 +2,6 @@ using VehicleExplorer.Domain.SeedWork;
 
 namespace VehicleExplorer.Domain.Aggregates.VehicleModels.ValueObjects
 {
-    /// <summary>
-    /// A model year between <see cref="VehicleExplorerConsts.MinModelYear"/> and next year.
-    /// </summary>
     public sealed class ModelYear : ValueObject
     {
         public int Value { get; }

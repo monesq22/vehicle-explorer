@@ -14,9 +14,6 @@ using VehicleExplorer.Tests.Fakes;
 
 namespace VehicleExplorer.Tests.Application
 {
-    /// <summary>
-    /// App services wired with the real queries + cache, and a fake vPIC underneath.
-    /// </summary>
     public class AppServicesTests
     {
         private readonly FakeVpicApiClient _vpic = new();
